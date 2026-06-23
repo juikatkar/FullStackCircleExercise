@@ -1,19 +1,36 @@
-import { useNavigate } from "react-router-dom";
-import Button from "../Button/Button";
 import styles from "./MenuItem.module.css";
 
-const MenuItem = ({ dish }) => {
-  const { strMeal: name, strMealThumb: image } = dish;
-  const navigate = useNavigate();
+const MenuItem = ({
+  dish,
+  isWishlisted,
+  onAddToWishlist,
+  onRemoveFromWishlist,
+}) => {
   return (
     <div className={styles.menuItem}>
-      <h3>{name}</h3>
-      <img src={image} alt={name} />
-      <div className={styles.menuItemBtnContainer}>
-        <Button onClick={() => navigate(`/meals/${dish.idMeal}`)}>
-          Details
-        </Button>
-      </div>
+      <h2>{dish.strMeal}</h2>
+
+      <img src={dish.strMealThumb} alt={dish.strMeal} />
+
+      <button className={styles.detailsButton}>
+        DETAILS
+      </button>
+
+      {isWishlisted ? (
+        <button
+          className={styles.wishlistButton}
+          onClick={() => onRemoveFromWishlist(dish.idMeal)}
+        >
+          Remove from Wishlist
+        </button>
+      ) : (
+        <button
+          className={styles.wishlistButton}
+          onClick={() => onAddToWishlist(dish)}
+        >
+          Add to Wishlist
+        </button>
+      )}
     </div>
   );
 };
